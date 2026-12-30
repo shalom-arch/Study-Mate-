@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unsubscribe from Study Mate emails</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--ink:#0e1530;--muted:#5b6482;--blue:#1746d6;--soft:#f5f7fd;--line:#e3e8f5;--good:#0f8a5f;--red:#dc2f3c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--soft);color:var(--ink);font:15px/1.6 Inter,system-ui,Arial,sans-serif;padding:20px}
+.card{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;text-align:center}
+img{width:56px;height:56px;border-radius:16px}h1{font-size:22px;margin:14px 0 8px}p{margin:0 0 16px;color:var(--muted)}
+button,a.btn{display:inline-block;border:0;border-radius:999px;padding:13px 26px;background:var(--blue);color:#fff;font:700 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.ok{color:var(--good)}.bad{color:var(--red)}
+</style></head><body>
+<main class="card">
+  <img src="icon-192.png" alt="Study Mate">
+  <h1 id="h">Unsubscribe from news emails?</h1>
+  <p id="p">You will stop getting news and update emails from Study Mate. Sign-in and password emails still work. You can turn news emails back on in your Profile.</p>
+  <button id="go" type="button">Unsubscribe me</button>
+  <p id="m" role="status" style="margin:16px 0 0"></p>
+  <p style="margin:18px 0 0;font-size:12px"><a href="/">Back to Study Mate</a> &middot; Created by Bebeyi Ojo Shalom</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), u = q.get('u') || '', t = q.get('t') || '';
+  var go = document.getElementById('go'), m = document.getElementById('m');
+  if (!u || !t) { go.hidden = true; document.getElementById('p').textContent = 'This link is not complete. Open the unsubscribe link from your email again, or turn off news emails in your Study Mate Profile.'; return; }
+  go.addEventListener('click', function () {
+    go.disabled = true; m.className = ''; m.textContent = 'Working...';
+    fetch('https://obhtnavzptfhnlxpqvbs.supabase.co/functions/v1/sm-send', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_KUGT5fA5r5vzZe9HITjqjQ_JNkCnOb6' }, body: JSON.stringify({ action: 'unsub', u: u, t: t }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (x.ok) { document.getElementById('h').textContent = 'You are unsubscribed'; document.getElementById('p').textContent = 'You will not get news emails from Study Mate any more.'; go.hidden = true; m.textContent = ''; }
+        else { m.className = 'bad'; m.textContent = 'This link is not valid. Turn off news emails in your Study Mate Profile instead.'; go.disabled = false; }
+      }).catch(function () { m.className = 'bad'; m.textContent = 'No connection. Try again.'; go.disabled = false; });
+  });
+})();
+</script></body></html>
